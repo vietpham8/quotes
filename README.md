@@ -1,5 +1,7 @@
 # ☁️ Quotes trong Đám Mây
 
+> 🌐 **Live Demo**: [https://quotescloud.netlify.app](https://quotescloud.netlify.app)
+
 Một ứng dụng web đẹp mắt hiển thị những câu nói hay triết học trôi nổi như đám mây trên màn hình. Chữ "Quotes" nằm trong một đám mây thật sự với hiệu ứng animation sống động.
 
 ## ✨ Tính năng
@@ -38,14 +40,17 @@ Một ứng dụng web đẹp mắt hiển thị những câu nói hay triết h
 
 ### Cách 1: Clone từ GitHub
 ```bash
-git clone https://github.com/alanpham8/quotes-cloud.git
-cd quotes-cloud
+git clone https://github.com/vietpham8/quotes.git
+cd quotes
 python -m http.server 8080
 ```
 
 ### Cách 2: Download ZIP
-1. Download ZIP từ [GitHub releases](https://github.com/alanpham8/quotes-cloud/releases)
+1. Download ZIP từ [GitHub releases](https://github.com/vietpham8/quotes/releases)
 2. Giải nén và mở `index.html` trong browser
+
+### Cách 3: Truy cập trực tiếp
+🌐 **Live Demo**: [https://quotescloud.netlify.app](https://quotescloud.netlify.app)
 
 ### Deploy trên Netlify
 1. Fork repository này
@@ -128,7 +133,8 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 **Alan Pham**
 - Email: vietpham8@outlook.com
-- GitHub: [@alanpham8](https://github.com/alanpham8)
+- GitHub: [@vietpham8](https://github.com/vietpham8)
+- Website: [https://quotescloud.netlify.app](https://quotescloud.netlify.app)
 
 ## 🙏 Credits
 

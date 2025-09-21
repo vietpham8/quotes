@@ -28,10 +28,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/alanpham8/quotes-cloud.git"
+    "url": "https://github.com/vietpham8/quotes.git"
   },
-  "homepage": "https://github.com/alanpham8/quotes-cloud#readme",
+  "homepage": "https://quotescloud.netlify.app",
   "bugs": {
-    "url": "https://github.com/alanpham8/quotes-cloud/issues"
+    "url": "https://github.com/vietpham8/quotes/issues"
   }
 }
