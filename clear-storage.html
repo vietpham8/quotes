@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Storage</title>
+</head>
+<body>
+    <h1>Clear LocalStorage</h1>
+    <button onclick="clearStorage()">Clear All Storage</button>
+    <div id="result"></div>
+
+    <script>
+        function clearStorage() {
+            localStorage.clear();
+            sessionStorage.clear();
+            document.getElementById('result').innerHTML = '✅ All storage cleared! Refresh the main page to see clean data.';
+        }
+
+        // Show current storage
+        console.log('Current localStorage keys:', Object.keys(localStorage));
+        console.log('quotes_cloud_database:', localStorage.getItem('quotes_cloud_database'));
+        console.log('quotes_cloud_settings:', localStorage.getItem('quotes_cloud_settings'));
+    </script>
+</body>
+</html>

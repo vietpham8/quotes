@@ -1,0 +1,37 @@
+{
+  "name": "quotes-cloud",
+  "version": "2.0.0",
+  "description": "Ứng dụng web hiển thị quotes triết học trôi nổi như đám mây với chữ Quotes nằm trong đám mây thật",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8080",
+    "test": "node test-search-final.js",
+    "test:cloud": "node test-cloud-header.js",
+    "test:all": "npm run test && npm run test:cloud"
+  },
+  "keywords": [
+    "quotes",
+    "philosophy",
+    "vietnamese",
+    "cloud",
+    "animation",
+    "triết học",
+    "câu nói hay"
+  ],
+  "author": {
+    "name": "Alan Pham",
+    "email": "vietpham8@outlook.com"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "puppeteer": "^24.22.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alanpham8/quotes-cloud.git"
+  },
+  "homepage": "https://github.com/alanpham8/quotes-cloud#readme",
+  "bugs": {
+    "url": "https://github.com/alanpham8/quotes-cloud/issues"
+  }
+}

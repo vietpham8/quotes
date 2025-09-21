@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotes Đám Mây - Những Câu Nói Hay</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            padding: 2rem 0;
+            color: white;
+            position: relative;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.3); }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 30px rgba(255,255,255,0.6); }
+        }
+
+        .category-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+            position: relative;
+            z-index: 100;
+        }
+
+        .category-btn {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-weight: bold;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .quotes-container {
+            position: relative;
+            height: 70vh;
+            overflow: hidden;
+        }
+
+        .cloud-quote {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50px;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: float 0.8s ease-out;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cloud-quote:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .cloud-quote::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 30px;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            box-shadow: 
+                -15px 0 rgba(255, 255, 255, 0.7),
+                -25px -5px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes float {
+            from {
+                opacity: 0;
+                transform: translateY(100px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .quote-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .quote-author {
+            font-weight: bold;
+            color: #667eea;
+            text-align: right;
+            font-size: 0.9rem;
+        }
+
+        .quote-category {
+            position: absolute;
+            top: -8px;
+            right: 15px;
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 200;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .control-btn {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .category-buttons {
+                padding: 0 1rem;
+            }
+            
+            .category-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .cloud-quote {
+                max-width: 300px;
+                padding: 1rem 1.5rem;
+            }
+            
+            .quote-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>☁️ Quotes Đám Mây ☁️</h1>
+        <p>Những câu nói hay trôi nổi trên bầu trời tâm hồn</p>
+    </div>
+
+    <div class="category-buttons">
+        <div class="category-btn active" onclick="setCategory('all')">Tất Cả</div>
+        <div class="category-btn" onclick="setCategory('myself')">Bản Thân</div>
+        <div class="category-btn" onclick="setCategory('confucius')">Khổng Tử</div>
+        <div class="category-btn" onclick="setCategory('wisdom')">Triết Lý</div>
+        <div class="category-btn" onclick="setCategory('motivation')">Động Lực</div>
+        <div class="category-btn" onclick="setCategory('love')">Tình Yêu</div>
+    </div>
+
+    <div class="quotes-container" id="quotesContainer"></div>
+
+    <div class="controls">
+        <button class="control-btn" onclick="toggleAnimation()" id="playPauseBtn">⏸️</button>
+        <button class="control-btn" onclick="addNewQuote()">➕</button>
+        <button class="control-btn" onclick="clearQuotes()">🗑️</button>
+    </div>
+
+    <script>
+        const quotes = {
+            myself: [
+                { text: "Hạnh phúc không phải là đích đến, mà là cách ta đi trên con đường cuộc sống.", author: "Bản thân tôi" },
+                { text: "Mỗi ngày là một trang giấy trắng, hãy viết lên đó những điều tốt đẹp nhất.", author: "Suy nghĩ của tôi" },
+                { text: "Thành công không đo bằng tiền bạc, mà bằng số người ta có thể giúp đỡ.", author: "Triết lý cá nhân" }
+            ],
+            confucius: [
+                { text: "Học mà không tư duy thì vô ích, tư duy mà không học thì nguy hiểm.", author: "Khổng Tử" },
+                { text: "Người quân tử cầu ở mình, kẻ tiểu nhân cầu ở người.", author: "Khổng Tử" },
+                { text: "Biết mình chưa biết, đó mới thật là biết.", author: "Khổng Tử" },
+                { text: "Tam nhân hành, tất hữu ngã sư.", author: "Khổng Tử" }
+            ],
+            wisdom: [
+                { text: "Cuộc sống không phải là chờ đợi cơn bão qua đi, mà là học cách nhảy múa dưới mưa.", author: "Vivian Greene" },
+                { text: "Điều duy nhất không đổi trên đời là sự thay đổi.", author: "Heraclitus" },
+                { text: "Hạnh phúc không phải vì ta có nhiều, mà vì ta cần ít.", author: "Lão Tử" }
+            ],
+            motivation: [
+                { text: "Đừng chờ đợi cơ hội, hãy tạo ra nó.", author: "George Bernard Shaw" },
+                { text: "Thất bại là mẹ của thành công.", author: "Ngạn ngữ Việt Nam" },
+                { text: "Ước mơ lớn và dám thất bại.", author: "Norman Vaughan" }
+            ],
+            love: [
+                { text: "Tình yêu không phải là nhìn nhau, mà là cùng nhìn về một hướng.", author: "Antoine de Saint-Exupéry" },
+                { text: "Yêu không phải là tìm người hoàn hảo, mà là thấy người không hoàn hảo một cách hoàn hảo.", author: "Sam Keen" },
+                { text: "Tình yêu thật sự bắt đầu khi không mong đợi gì đền đáp.", author: "Antoine de Saint-Exupéry" }
+            ]
+        };
+
+        let currentCategory = 'all';
+        let animationInterval;
+        let isAnimating = true;
+        let displayedQuotes = new Set();
+
+        function getAllQuotes() {
+            let allQuotes = [];
+            for (let category in quotes) {
+                allQuotes = allQuotes.concat(quotes[category].map(q => ({...q, category})));
+            }
+            return allQuotes;
+        }
+
+        function getRandomQuote() {
+            let availableQuotes;
+            if (currentCategory === 'all') {
+                availableQuotes = getAllQuotes();
+            } else {
+                availableQuotes = quotes[currentCategory].map(q => ({...q, category: currentCategory}));
+            }
+            
+            if (availableQuotes.length === 0) return null;
+            
+            const randomIndex = Math.floor(Math.random() * availableQuotes.length);
+            return availableQuotes[randomIndex];
+        }
+
+        function createQuoteElement(quote) {
+            const quoteElement = document.createElement('div');
+            quoteElement.className = 'cloud-quote';
+            
+            const randomX = Math.random() * (window.innerWidth - 400);
+            const randomY = Math.random() * (window.innerHeight - 300);
+            
+            quoteElement.style.left = randomX + 'px';
+            quoteElement.style.top = randomY + 'px';
+            
+            quoteElement.innerHTML = `
+                <div class="quote-category">${getCategoryName(quote.category)}</div>
+                <div class="quote-text">"${quote.text}"</div>
+                <div class="quote-author">— ${quote.author}</div>
+            `;
+            
+            quoteElement.onclick = () => {
+                quoteElement.style.animation = 'float 0.5s ease-out reverse';
+                setTimeout(() => {
+                    if (quoteElement.parentNode) {
+                        quoteElement.parentNode.removeChild(quoteElement);
+                    }
+                }, 500);
+            };
+            
+            return quoteElement;
+        }
+
+        function getCategoryName(category) {
+            const categoryNames = {
+                'myself': 'Bản thân',
+                'confucius': 'Khổng Tử',
+                'wisdom': 'Triết lý',
+                'motivation': 'Động lực',
+                'love': 'Tình yêu'
+            };
+            return categoryNames[category] || category;
+        }
+
+        function addRandomQuote() {
+            const quote = getRandomQuote();
+            if (!quote) return;
+            
+            const container = document.getElementById('quotesContainer');
+            const quoteElement = createQuoteElement(quote);
+            container.appendChild(quoteElement);
+            
+            // Tự động xóa quote sau 10 giây
+            setTimeout(() => {
+                if (quoteElement.parentNode) {
+                    quoteElement.style.opacity = '0';
+                    quoteElement.style.transform = 'scale(0.8)';
+                    setTimeout(() => {
+                        if (quoteElement.parentNode) {
+                            quoteElement.parentNode.removeChild(quoteElement);
+                        }
+                    }, 500);
+                }
+            }, 10000);
+        }
+
+        function setCategory(category) {
+            currentCategory = category;
+            
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Clear existing quotes
+            clearQuotes();
+        }
+
+        function toggleAnimation() {
+            const btn = document.getElementById('playPauseBtn');
+            if (isAnimating) {
+                clearInterval(animationInterval);
+                btn.textContent = '▶️';
+                isAnimating = false;
+            } else {
+                startAnimation();
+                btn.textContent = '⏸️';
+                isAnimating = true;
+            }
+        }
+
+        function clearQuotes() {
+            const container = document.getElementById('quotesContainer');
+            container.innerHTML = '';
+        }
+
+        function addNewQuote() {
+            const text = prompt('Nhập câu quote mới:');
+            if (!text) return;
+            
+            const author = prompt('Nhập tên tác giả:') || 'Anonymous';
+            const category = currentCategory === 'all' ? 'myself' : currentCategory;
+            
+            if (!quotes[category]) {
+                quotes[category] = [];
+            }
+            
+            quotes[category].push({ text, author });
+            alert('Đã thêm quote mới thành công!');
+        }
+
+        function startAnimation() {
+            animationInterval = setInterval(addRandomQuote, 2000);
+        }
+
+        // Khởi tạo
+        document.addEventListener('DOMContentLoaded', () => {
+            startAnimation();
+            // Thêm một vài quote ban đầu
+            setTimeout(addRandomQuote, 500);
+            setTimeout(addRandomQuote, 1500);
+        });
+
+        // Responsive handling
+        window.addEventListener('resize', () => {
+            const quotes = document.querySelectorAll('.cloud-quote');
+            quotes.forEach(quote => {
+                const maxX = window.innerWidth - quote.offsetWidth;
+                const maxY = window.innerHeight - quote.offsetHeight;
+                if (quote.offsetLeft > maxX) {
+                    quote.style.left = Math.max(0, maxX) + 'px';
+                }
+                if (quote.offsetTop > maxY) {
+                    quote.style.top = Math.max(0, maxY) + 'px';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
